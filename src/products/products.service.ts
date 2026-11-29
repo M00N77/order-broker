@@ -1,6 +1,7 @@
 import {Injectable, NotFoundException} from '@nestjs/common';
 import {IProduct} from "./types.js";
 import {mockProducts} from "./mock-products.js";
+import {CreateProductDto} from "./dto/products.dto.js";
 
 
 
@@ -15,8 +16,8 @@ export class ProductsService {
         if(!product) throw new NotFoundException("Product not found");
         return product;
     }
-    createProduct(data:IProduct){
-        const {name,price,total,sellerId} = data
+    createProduct(dto:CreateProductDto){
+        const {name,price,total,sellerId} = dto
         const product = {
             id:crypto.randomUUID(),
             name,

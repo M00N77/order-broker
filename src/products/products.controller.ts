@@ -1,6 +1,7 @@
 import {Body, Controller, Delete, Get, HttpCode, Param, Patch, Post} from '@nestjs/common';
 import {ProductsService} from "./products.service.js";
-import type {IProduct} from './types.js'
+import {IProduct} from './types.js'
+import {CreateProductDto} from "./dto/products.dto.js";
 @Controller('products')
 export class ProductsController {
     constructor(private readonly productsService: ProductsService) {}
@@ -15,8 +16,8 @@ export class ProductsController {
         return this.productsService.getProduct(id)
     }
     @Post()
-    createProduct(@Body() product:IProduct){
-        return this.productsService.createProduct(product)
+    createProduct(@Body() dto:CreateProductDto){
+        return this.productsService.createProduct(dto)
     }
     @Patch(':id')
     editProduct(@Param('id') id:string,@Body() changes:Partial<IProduct>){
