@@ -21,5 +21,5 @@ export const AppDataSource = new DataSource({
   logging: true,
   entities: [User, Product, Category, Order, OrderItem],
   subscribers: [],
-  migrations: [],
+  migrations: ['src/db/migrations/*.ts'],
 });

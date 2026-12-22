@@ -19,14 +19,14 @@ export class Product {
   @Column({ nullable: false })
   price: number;
 
-  @ManyToOne(() => User)
+  @ManyToOne(() => User, { onDelete: 'RESTRICT' })
   @JoinColumn({ name: 'seller_id' })
   seller: User;
 
   @Column({ name: 'seller_id', nullable: false })
   sellerId: number;
 
-  @ManyToOne(() => Category)
+  @ManyToOne(() => Category, { onDelete: 'RESTRICT' })
   @JoinColumn({ name: 'category_id' })
   category: Category;
 

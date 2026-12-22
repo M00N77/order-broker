@@ -1,4 +1,5 @@
 import {
+  Check,
   Column,
   CreateDateColumn,
   Entity,
@@ -13,6 +14,7 @@ export enum UserRole {
 }
 
 @Entity('users')
+@Check('"balance" >= 0')
 export class User {
   @PrimaryGeneratedColumn()
   id: number;
