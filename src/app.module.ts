@@ -2,8 +2,11 @@ import { Module } from '@nestjs/common';
 import { AppController } from './app.controller.js';
 import { AppService } from './app.service.js';
 import { ProductsModule } from './products/products.module.js';
-import {ConfigModule, ConfigService} from "@nestjs/config";
-import {TypeOrmModule} from "@nestjs/typeorm";
+import { ConfigModule, ConfigService } from '@nestjs/config';
+import { TypeOrmModule } from '@nestjs/typeorm';
+import { User } from './db/user.entity.js';
+import { Category } from './db/categories.entity.js';
+import { Product } from './db/product.entity.js';
 
 @Module({
   imports: [
@@ -21,6 +24,7 @@ import {TypeOrmModule} from "@nestjs/typeorm";
         synchronize: false,
       }),
     }),
+    TypeOrmModule.forFeature([User, Product, Category]),
     ProductsModule,
   ],
   controllers: [AppController],
